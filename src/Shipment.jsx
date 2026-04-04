@@ -1,10 +1,13 @@
 import React from "react";
-import "./SHIPMENT.css"; // adjust path
+import { useNavigate } from "react-router-dom";
+import "./Shipment.css";
 
 function Shipment() {
+  const navigate = useNavigate();
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    window.location.href = "/dashboard";
+    navigate("/dashboard");
   };
 
   return (
@@ -17,30 +20,20 @@ function Shipment() {
       </header>
 
       <form className="shipment-form" onSubmit={handleSubmit}>
-        {/* Section 1 */}
         <div className="form-section">
           <h3>1. Delivery Route</h3>
 
           <div className="input-group">
-            <label>Pickup Address (Where to pick)</label>
-            <input
-              type="text"
-              placeholder="Enter street, city, or zip code"
-              required
-            />
+            <label>Pickup Address</label>
+            <input type="text" required />
           </div>
 
           <div className="input-group">
-            <label>Destination Address (Where to reach)</label>
-            <input
-              type="text"
-              placeholder="Enter recipient's full address"
-              required
-            />
+            <label>Destination Address</label>
+            <input type="text" required />
           </div>
         </div>
 
-        {/* Section 2 */}
         <div className="form-section">
           <h3>2. Shipment Details</h3>
 
@@ -57,12 +50,11 @@ function Shipment() {
 
             <div className="input-group">
               <label>Weight (kg)</label>
-              <input type="number" placeholder="e.g. 5" />
+              <input type="number" />
             </div>
           </div>
         </div>
 
-        {/* Summary */}
         <div className="summary-section">
           <div className="price-box">
             <span>Estimated Cost:</span>

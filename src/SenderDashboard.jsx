@@ -1,14 +1,16 @@
 import React from "react";
-import "./SENDERDASHBORD.css"; // adjust path if needed
+import { useNavigate } from "react-router-dom";
+import "./SenderDashboard.css";
 
 function SenderDashboard() {
+  const navigate = useNavigate();
+
   const handleNewShipment = () => {
-    window.location.href = "/shipment";
+    navigate("/shipment");
   };
 
   return (
     <>
-      {/* Navbar */}
       <nav className="navbar">
         <div className="logo">
           De<span>livo</span>
@@ -28,14 +30,12 @@ function SenderDashboard() {
         </div>
       </nav>
 
-      {/* Dashboard */}
       <div className="dashboard-container">
         <header className="dash-header">
           <h1>My Dashboard</h1>
           <p>Track and manage your outgoing parcels.</p>
         </header>
 
-        {/* Stats */}
         <div className="stats-grid">
           <div className="stat-card">
             <span className="stat-value">05</span>
@@ -53,7 +53,6 @@ function SenderDashboard() {
           </div>
         </div>
 
-        {/* Table */}
         <div className="shipment-list">
           <h3>Recent Shipments</h3>
 

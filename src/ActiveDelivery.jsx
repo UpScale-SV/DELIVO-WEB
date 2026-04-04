@@ -1,11 +1,25 @@
 import React, { useEffect } from "react";
-import "./ACTIVEDELIVERY.css";
+import "./ActiveDelivery.css";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { useNavigate } from "react-router-dom";
+
+// ✅ FIX marker icon issue (VERY IMPORTANT)
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
 function ActiveDelivery() {
+  const navigate = useNavigate();
 
   useEffect(() => {
+    // Fix default icon issue
+    delete L.Icon.Default.prototype._getIconUrl;
+
+    L.Icon.Default.mergeOptions({
+      iconUrl: markerIcon,
+      shadowUrl: markerShadow,
+    });
+
     // Initialize map
     const map = L.map("map").setView([18.5204, 73.8567], 13);
 
@@ -20,14 +34,13 @@ function ActiveDelivery() {
       .bindPopup("<b>Pickup Point</b><br>123 Sunshine Ave")
       .openPopup();
 
-    // Cleanup (important in React)
     return () => {
       map.remove();
     };
   }, []);
 
   const handleConfirm = () => {
-    window.location.href = "/complete-delivery";
+    navigate("/complete"); // ✅ FIXED routing
   };
 
   return (

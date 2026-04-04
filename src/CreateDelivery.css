@@ -90,7 +90,7 @@ body {
   padding: 60px 10%;
   background-color: #fff;
   min-height: 500px;
-  margin-top: 650px;
+  /* ❌ removed margin-top */
 }
 
 .hero-text {

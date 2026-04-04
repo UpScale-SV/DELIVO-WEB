@@ -1,45 +1,50 @@
 import React from "react";
-import "./COMPLETEDELIVERY.css"; // adjust path if needed
+import "./CompleteDelivery.css";
+import { useNavigate } from "react-router-dom";
 
 function CompleteDelivery() {
+  const navigate = useNavigate();
+
   const handleComplete = () => {
     alert("Payment Released! Redirecting to Dashboard...");
-    window.location.href = "/dashboard";
+    navigate("/"); // ✅ FIXED (React routing)
   };
 
   return (
-    <div className="completion-container">
-      <div className="success-icon">✅</div>
+    <div className="completion-wrapper">
+      <div className="completion-container">
+        <div className="success-icon">✅</div>
 
-      <h2>Arrived at Destination!</h2>
-      <p className="subtitle">
-        Please complete the steps below to finish the delivery.
-      </p>
+        <h2>Arrived at Destination!</h2>
+        <p className="subtitle">
+          Please complete the steps below to finish the delivery.
+        </p>
 
-      <div className="task-box">
-        {/* Upload Section */}
-        <div className="upload-zone">
-          <span>📸 Take Photo of Parcel</span>
-          <input type="file" accept="image/*" capture="camera" />
+        <div className="task-box">
+          {/* Upload Section */}
+          <div className="upload-zone">
+            <span>📸 Take Photo of Parcel</span>
+            <input type="file" accept="image/*" capture="camera" />
+          </div>
+
+          {/* Signature Section */}
+          <div className="signature-zone">
+            <p>Recipient Signature</p>
+            <div className="sig-pad">Sign Here</div>
+          </div>
         </div>
 
-        {/* Signature Section */}
-        <div className="signature-zone">
-          <p>Recipient Signature</p>
-          <div className="sig-pad">Sign Here</div>
+        {/* Earnings */}
+        <div className="earnings-summary">
+          <p>Trip Earnings</p>
+          <h1>$18.50</h1>
         </div>
-      </div>
 
-      {/* Earnings */}
-      <div className="earnings-summary">
-        <p>Trip Earnings</p>
-        <h1>$18.50</h1>
+        {/* Button */}
+        <button className="btn-complete" onClick={handleComplete}>
+          Complete & Collect Payment
+        </button>
       </div>
-
-      {/* Button */}
-      <button className="btn-complete" onClick={handleComplete}>
-        Complete & Collect Payment
-      </button>
     </div>
   );
 }

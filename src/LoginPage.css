@@ -7,18 +7,16 @@
 
 body {
   background: #e5e5e5;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
+/* Center ONLY login container (not entire app) */
 .login-container {
   width: 900px;
   height: 500px;
   background-color: #fff;
   display: flex;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  margin: 50px auto;
 }
 
 .login-box {
@@ -54,6 +52,11 @@ label {
   margin-top: 15px;
 }
 
+.inline-label {
+  display: inline;
+  margin: 0;
+}
+
 input {
   width: 100%;
   padding: 10px;
@@ -70,12 +73,15 @@ input {
   font-size: 13px;
 }
 
-.options a {
-  text-decoration: none;
+.link-btn {
+  background: none;
+  border: none;
   color: #777;
+  cursor: pointer;
+  font-size: 13px;
 }
 
-button {
+.login-btn {
   width: 100%;
   padding: 12px;
   background: #FBC02D;
@@ -98,9 +104,8 @@ button {
 }
 
 .image-box {
-  margin-top: 80px;
-  width: 60%;
-  background-image: url('./assets/DeliveryBoy.jpg'); /* ✅ fixed */
+  width: 55%;
+  background-image: url('./assets/DeliveryBoy.jpg');
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;

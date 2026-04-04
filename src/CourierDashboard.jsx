@@ -1,9 +1,12 @@
 import React from "react";
-import "./COURIERDASHBBORD.css"; // adjust path
+import { useNavigate } from "react-router-dom";
+import "./CourierDashboard.css";
 
 function CourierDashboard() {
+  const navigate = useNavigate();
+
   const handleAccept = () => {
-    window.location.href = "/ACTIVEDELIVERY.html";
+    navigate("/active");
   };
 
   return (
@@ -20,7 +23,6 @@ function CourierDashboard() {
         </div>
       </header>
 
-      {/* Job Card 1 */}
       <div className="job-card">
         <div className="job-header">
           <span className="tag express">Express</span>
@@ -41,7 +43,6 @@ function CourierDashboard() {
         <button onClick={handleAccept}>Accept</button>
       </div>
 
-      {/* Job Card 2 */}
       <div className="job-card">
         <div className="job-header">
           <span className="tag cargo">Heavy Cargo</span>

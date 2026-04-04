@@ -1,6 +1,7 @@
 import React from "react";
 import "./CreateDelivery.css";
 import deliveryImg from "./assets/CreateDelivery.jpg";
+import { Link } from "react-router-dom";
 
 function CreateDelivery() {
   return (
@@ -11,10 +12,10 @@ function CreateDelivery() {
         </div>
 
         <div className="nav-links">
-          <a href="#">Home</a>
-          <a href="#">Track Package</a>
-          <a href="#">Our Services</a>
-          <a href="#">Contact</a>
+          <Link to="/">Home</Link>
+          <Link to="/active">Track Package</Link>
+          <Link to="/create">Our Services</Link>
+          <Link to="/contact">Contact</Link>
         </div>
 
         <div className="nav-actions">
@@ -55,33 +56,25 @@ function CreateDelivery() {
           <div className="card">
             <div className="icon-box">📦</div>
             <h3>Standard Parcel</h3>
-            <p>
-              Small to medium boxes. Perfect for e-commerce returns or gifts.
-            </p>
+            <p>Small to medium boxes. Perfect for e-commerce returns or gifts.</p>
           </div>
 
           <div className="card">
             <div className="icon-box">📄</div>
             <h3>Documents</h3>
-            <p>
-              Secure delivery for confidential papers, contracts, and files.
-            </p>
+            <p>Secure delivery for confidential papers, contracts, and files.</p>
           </div>
 
           <div className="card">
             <div className="icon-box">🛋️</div>
             <h3>Heavy Cargo</h3>
-            <p>
-              Furniture, electronics, and bulk items requiring a truck.
-            </p>
+            <p>Furniture, electronics, and bulk items requiring a truck.</p>
           </div>
 
           <div className="card">
             <div className="icon-box">⚡</div>
             <h3>Express</h3>
-            <p>
-              Same-day delivery within the city limits for urgent items.
-            </p>
+            <p>Same-day delivery within the city limits for urgent items.</p>
           </div>
         </div>
       </section>

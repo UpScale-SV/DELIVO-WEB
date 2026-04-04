@@ -1,58 +1,118 @@
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background-color: #f4f7f6;
-    display: flex; justify-content: center; align-items: center;
-    min-height: 100vh; margin: 0;
+/* ❌ REMOVED body flex (it was breaking full app layout) */
+
+.completion-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f4f7f6;
 }
 
+/* Main Card */
 .completion-container {
-    background: white; width: 90%; max-width: 400px;
-    padding: 30px; border-radius: 20px; text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
 
-.success-icon { font-size: 50px; margin-bottom: 10px; }
+/* Icon */
+.success-icon {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
 
-h2 { margin: 10px 0; color: #333; }
-.subtitle { color: #888; font-size: 0.9rem; margin-bottom: 25px; }
+/* Titles */
+h2 {
+  margin: 10px 0;
+  color: #333;
+}
 
-.task-box { margin-bottom: 30px; }
+.subtitle {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
 
+/* Task Box */
+.task-box {
+  margin-bottom: 30px;
+}
+
+/* Upload */
 .upload-zone {
-    border: 2px dashed #fbc02d;
-    padding: 20px; border-radius: 12px;
-    cursor: pointer; position: relative;
-    color: #fbc02d; font-weight: bold;
+  border: 2px dashed #fbc02d;
+  padding: 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  color: #fbc02d;
+  font-weight: bold;
 }
 
 .upload-zone input {
-    position: absolute; opacity: 0; top: 0; left: 0; width: 100%; height: 100%;
+  position: absolute;
+  opacity: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
+/* Signature */
 .signature-zone {
-    margin-top: 20px; text-align: left;
+  margin-top: 20px;
+  text-align: left;
 }
 
 .sig-pad {
-    height: 100px; background: #f9f9f9;
-    border: 1px solid #ddd; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    color: #ccc; font-style: italic;
+  height: 100px;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+  font-style: italic;
 }
 
+/* Earnings */
 .earnings-summary {
-    background: #fff9e6; padding: 20px;
-    border-radius: 15px; margin-bottom: 25px;
+  background: #fff9e6;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 25px;
 }
 
-.earnings-summary p { margin: 0; color: #666; font-size: 0.9rem; }
-.earnings-summary h1 { margin: 5px 0; color: #2e7d32; font-size: 2.5rem; }
+.earnings-summary p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
 
+.earnings-summary h1 {
+  margin: 5px 0;
+  color: #2e7d32;
+  font-size: 2.5rem;
+}
+
+/* Button */
 .btn-complete {
-    width: 100%; padding: 16px; border: none;
-    background: #000; color: white;
-    font-weight: bold; border-radius: 12px;
-    cursor: pointer; transition: 0.3s;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  background: #000;
+  color: white;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.btn-complete:hover { background: #333; }
+.btn-complete:hover {
+  background: #333;
+}

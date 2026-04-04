@@ -1,4 +1,5 @@
 import "./LoginPage.css";
+import { Link } from "react-router-dom";
 
 function LoginPage() {
   return (
@@ -7,6 +8,7 @@ function LoginPage() {
         <div className="logo">
           De<span>livo</span>
         </div>
+
         <h2>Welcome Back</h2>
         <p className="subtitle">
           Sign in with your email address and password.
@@ -22,17 +24,25 @@ function LoginPage() {
           <div className="options">
             <div className="remember-me">
               <input type="checkbox" id="check" defaultChecked />
-              <label htmlFor="check" style={{ display: "inline", margin: 0 }}>
+              <label htmlFor="check" className="inline-label">
                 Remember Me
               </label>
             </div>
-            <a href="#">Forgot Password?</a>
+
+            {/* Fixed: no invalid href */}
+            <button type="button" className="link-btn">
+              Forgot Password?
+            </button>
           </div>
 
-          <button type="button">Sign in</button>
+          {/* Fixed: submit type */}
+          <button type="submit" className="login-btn">
+            Sign in
+          </button>
 
           <div className="signup">
-            Don't have an account? <a href="/register">Sign Up</a>
+            Don't have an account?
+            <Link to="/register"> Sign Up</Link>
           </div>
         </form>
       </div>
